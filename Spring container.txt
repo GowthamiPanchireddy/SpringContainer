@@ -1,0 +1,79 @@
+Spring Framework:- Spring Framework is a lightweight, open-source Java framework used to build enterprise-level applications.
+
+Why Spring->
+
+*Spring makes Java development easier by:
+*Reducing boilerplate code
+*Providing loose coupling
+*Managing objects automatically
+*Supporting web apps, REST APIs, microservices, etc.
+
+Key Features of Spring:
+
+*IOC (Inversion of Control)
+*Dependency Injection (DI)
+*Aspect-Oriented Programming (AOP)
+*Transaction Management
+*Spring MVC
+*Spring Boot
+
+Spring Container:- The Spring Container is the core component of the Spring Framework.
+->It is responsible for:
+    Creating objects (beans)
+    Managing bean lifecycle
+    Injecting dependencies
+    Configuring beans
+
+Bean-> A Bean is an object that is Created,Managed,Destroyed by the Spring Container
+Types of Spring Containers
+  1,BeanFactory->it is a Basic container but Lazy initialization and Used in small applications
+  2,ApplicationContext (Most used)->it is a Advanced container but Eager initialization and Supports events, internationalization, AOP and ApplicationContext is recommended
+  3,Inversion of Control (IOC)->Normally, programmers create objects using new. Spring does this job instead. This concept is called Inversion of Control.
+  4, Dependency Injection (DI)-> it Giving objects their dependencies instead of creating them manually.
+     Types:
+       Constructor Injection
+       Setter Injection
+       Field Injection
+Example:- create class:
+  class Engine {
+    void start() {
+        System.out.println("Engine started");
+    }
+}
+
+class Car {
+    private Engine engine;
+    public Car(Engine engine) {
+        this.engine = engine;
+    }
+
+    void drive() {
+        engine.start();
+        System.out.println("Car is running");
+    }
+}
+
+spring configaration(xml):
+  <beans>
+    <bean id="engine" class="Engine"/>
+
+    <bean id="car" class="Car">
+        <constructor-arg ref="engine"/>
+    </bean>
+</beans>
+
+use spring container:
+ApplicationContext context =
+    new ClassPathXmlApplicationContext("spring.xml");
+
+Car car = (Car) context.getBean("car");
+car.drive();
+
+
+Advantages of Spring Container:
+->Loose coupling
+->Easy testing
+->Better maintenance
+->Reusable components
+->Centralized configuration
+
